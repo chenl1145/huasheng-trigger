@@ -10,12 +10,12 @@ jobs:
     steps:
       - name: call cloud function
         env:
-          HS_KEY: ${{ secrets.HS_KEY }}
+          HS_URL: ${{ secrets.HS_URL }}
         run: |
           H=$(TZ=Asia/Shanghai date +%H%M)
           echo "CST $H"
           if { [ "$H" -ge 0705 ] && [ "$H" -le 1200 ]; } || { [ "$H" -ge 1855 ] && [ "$H" -le 2330 ]; }; then
-            curl -s -m 30 -H "x-hs-key: $HS_KEY" https://brief-takin-d3g3wa4t7485d6eca-1574863060.ap-shanghai.app.tcloudbase.com/huasheng-keeper
+            curl -s -m 30 "$HS_URL"
             echo
           else
             echo "outside window, skip"
