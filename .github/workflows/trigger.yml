@@ -1,7 +1,9 @@
 name: huasheng-trigger
+# Schedule trigger REMOVED 2026-12-24: GitHub schedule never fired during
+# meetings (unreliable) and a sudden fire would double-call the keeper.
+# Primary trigger is now the Altare resident daemon via Uppcoder relay;
+# this workflow is manual emergency dispatch only.
 on:
-  schedule:
-    - cron: '*/5 23,0-4,11-15 * * *'
   workflow_dispatch:
 jobs:
   trigger:
@@ -14,7 +16,7 @@ jobs:
         run: |
           H=$(TZ=Asia/Shanghai date +%H%M)
           echo "CST $H"
-          if { [ "$H" -ge 0705 ] && [ "$H" -le 1200 ]; } || { [ "$H" -ge 1855 ] && [ "$H" -le 2330 ]; }; then
+          if { [ "$H" -ge 0705 ] && [ "$H" -le 1330 ]; } || { [ "$H" -ge 1855 ] && [ "$H" -le 2330 ]; }; then
             curl -s -m 30 "$HS_URL"
             echo
           else
